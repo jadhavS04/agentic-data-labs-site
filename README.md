@@ -1,5 +1,5 @@
-# Agentic Data Labs website
-Static site. No build step. Deploy on Vercel, Netlify or Cloudflare Pages.
-
-Edit content: open index.html, find "EDIT YOUR CONTENT HERE" and change the lists.
-Replace: FORM (Formspree ID), SLACK, EMAIL, SOCIAL links, TEAM LinkedIn URLs.
+# Agentic Data Labs (Next.js static export, Cloudflare Pages)
+Edit content in lib/data.js (Formspree ID, email, Slack, socials, team, solutions, products, courses).
+Local: npm install && npm run dev
+Build: npm run build  (creates the out/ folder)
+Cloudflare Pages: build command "npm run build", output directory "out", variable NODE_VERSION = 20
