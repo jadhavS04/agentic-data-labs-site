@@ -7,7 +7,7 @@ Agentic Data Labs is a Next.js website for AI agents, data engineering, analytic
 Use Node.js 20 or newer (Node 20 LTS is recommended).
 
 ```bash
-npm ci
+npm install
 npm run dev
 ```
 
@@ -15,29 +15,34 @@ Open http://localhost:3000.
 
 ## Production build
 
-This repository uses **Next.js static export**. The existing site routes, client-side interactions, animations, and external form integrations are retained; Next.js writes the deployable static site to `out/`.
+This repository uses **OpenNext for Cloudflare Workers**. Next.js is built first, then OpenNext adapts the output for the Cloudflare Workers runtime.
 
 ```bash
-npm ci
-npm run build
+npm install
+npx @opennextjs/cloudflare build
 ```
 
-Do not use the OpenNext/Workers build command for this project. It is configured for Cloudflare Pages static hosting.
+The generated Worker entry point is `.open-next/worker.js`; static assets are written to `.open-next/assets`.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare Workers
 
-Create or update a Cloudflare Pages project connected to this GitHub repository with these settings:
+Connect this GitHub repository to your Cloudflare Workers Builds project and use:
 
 | Setting | Value |
 | --- | --- |
 | Production branch | `main` |
-| Framework preset | `None` |
-| Build command | `npm run build` |
-| Build output directory | `out` |
+| Build command | `npx @opennextjs/cloudflare build` |
+| Deploy command | `npx wrangler deploy` |
 | Root directory | `/` |
-| Environment variable | `NODE_VERSION=20` |
+| Node.js version | `20` |
 
-Cloudflare Pages automatically deploys each push to the production branch and creates preview deployments for other branches (depending on your Pages branch settings).
+The Worker name and runtime settings are defined in `wrangler.jsonc`. The configured name is `agentic-data-labs-site`; it must match the intended Worker name in your Cloudflare account. If your existing Worker has a different name, update the `name` field in `wrangler.jsonc` to match it.
+
+You can also deploy locally with:
+
+```bash
+npm run deploy
+```
 
 ## Website content
 
@@ -47,6 +52,7 @@ Before launch, replace the example Formspree form ID, placeholder social links, 
 
 ## Notes
 
-- `next.config.mjs` enables `output: "export"`, trailing-slash routes, and unoptimized Next.js images for static hosting.
-- No Cloudflare Worker entry point or OpenNext adapter is required for this Pages deployment.
-- Keep secrets out of source control. Use Cloudflare Pages environment variables for any future build-time configuration.
+- `next.config.mjs` is configured for the OpenNext Cloudflare adapter and no longer uses `output: "export"`.
+- `open-next.config.ts` configures the Cloudflare adapter.
+- `wrangler.jsonc` defines the Worker entry point, static assets binding, compatibility flag, and observability.
+- Keep secrets out of source control. Use Cloudflare secrets or environment variables for private configuration.
