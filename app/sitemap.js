@@ -1,6 +1,8 @@
 import {SECTIONS,slug} from "../lib/data";
+import {BLOG} from "../lib/content";
 export const dynamic="force-static";
 export default function sitemap(){
   const u=p=>({url:"https://agenticdatalabs.in"+p});
-  return [u("/"),u("/contact/"),...Object.entries(SECTIONS).flatMap(([s,c])=>[u(`/${s}/`),...c.items.map(i=>u(`/${s}/${slug(i[0])}/`))])];
+  const pages=["/","/contact/","/about/","/pricing/","/careers/","/blog/","/privacy/","/terms/","/cookies/"].map(u);
+  return [...pages,...BLOG.map(b=>u(`/blog/${b[0]}/`)),...Object.entries(SECTIONS).flatMap(([s,c])=>[u(`/${s}/`),...c.items.map(i=>u(`/${s}/${slug(i[0])}/`))])];
 }

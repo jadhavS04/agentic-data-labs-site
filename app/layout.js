@@ -18,12 +18,13 @@ export default function Layout({children}){
       <body>
         <header><div className="wrap">
           <Link className="logo" href="/">Agentic<b>Data</b>Labs</Link>
-          <nav aria-label="Main"><Link href="/solutions/">Solutions</Link><Link href="/products/">Products</Link><Link href="/courses/">Courses</Link><Link href="/#team">Developers</Link><Link href="/#community">Community</Link></nav>
+          <nav aria-label="Main"><Link href="/solutions/">Solutions</Link><Link href="/products/">Products</Link><Link href="/courses/">Courses</Link><Link href="/#team">Developers</Link><Link href="/#community">Community</Link><Link href="/blog/">Blog</Link><Link href="/about/">About</Link></nav>
           <Link className="btn sm" href="/contact/">Book a demo</Link>
         </div></header>
         <main>{children}</main>
         <footer><div className="wrap">
           <div className="fl">{SOCIAL.map(([n,h])=><a key={n} href={h} rel="noopener me">{n}</a>)}</div>
+          <div className="fl"><Link href="/pricing/">Pricing</Link><Link href="/careers/">Careers</Link><Link href="/privacy/">Privacy Policy</Link><Link href="/terms/">Terms of Service</Link><Link href="/cookies/">Cookie Policy</Link></div>
           <small>&copy; {new Date().getFullYear()} Agentic Data Labs. All rights reserved.</small>
         </div></footer>
       </body>
