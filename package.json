@@ -1,1 +1,9 @@
-{"name":"agentic-data-labs","private":true,"scripts":{"dev":"next dev","build":"npx @opennextjs/cloudflare build"},"dependencies":{"framer-motion":"^11.15.0","next":"15.5.29","react":"^19.0.0","react-dom":"^19.0.0"}}
+
+{
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+  }
+}
