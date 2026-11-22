@@ -1,4 +1,4 @@
-name: Build Cloudflare Pages site
+name: Build Cloudflare Worker
 
 on:
   push:
@@ -19,13 +19,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
-      - name: Build static site
-        run: npm run build
+      - name: Build Cloudflare Worker
+        run: npx @opennextjs/cloudflare build
 
-      - name: Verify static export
-        run: test -f out/index.html
+      - name: Verify Worker output
+        run: test -f .open-next/worker.js
