@@ -15,3 +15,28 @@ section:not(.hero){position:relative;padding:118px 0}.intro-section{background:#
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track,.orb{animation:none!important}.spot,.btn{transition:none!important}}
 
 .tabs{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 25px}.tabs button{font:12px "DM Mono",monospace;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.025);color:#aab5c5;cursor:pointer;transition:all .2s}.tabs button:hover{border-color:rgba(139,232,224,.45);color:var(--cyan)}.tabs button[aria-pressed=true]{background:rgba(139,232,224,.12);border-color:rgba(139,232,224,.55);color:var(--cyan)}.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;font:12px/1.5 "DM Mono",monospace}.steps li{display:grid;grid-template-columns:120px 1fr 75px;gap:18px;padding:14px 15px;border:1px solid var(--line);border-radius:4px;color:#8995a6;opacity:.35;transform:translateX(-5px);transition:opacity .35s,transform .35s,border-color .35s}.steps li.on{opacity:1;transform:none;border-color:rgba(139,232,224,.28);background:rgba(139,232,224,.035)}.steps .ag{color:var(--cyan)}.steps .ok{text-align:right;color:#8da79f}.note{font-size:12px;color:#788595;margin:17px 0 0}@media(max-width:640px){.steps li{grid-template-columns:85px 1fr;gap:8px}.steps .ok{display:none}.tabs button{font-size:10px;padding:8px 10px}}
+
+
+/* Flagship product presentation */
+.nav-featured{color:var(--cyan)!important;display:inline-flex;align-items:center;gap:6px}
+.nav-featured span{font-size:12px}
+.flagship-section{padding:90px 0!important;background:radial-gradient(ellipse at 80% 45%,rgba(91,117,177,.13),transparent 40%),#080b11}
+.flagship-panel{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;overflow:hidden;border:1px solid rgba(139,232,224,.24);border-radius:9px;padding:clamp(32px,6vw,76px);background:linear-gradient(120deg,rgba(17,25,36,.98),rgba(11,16,26,.98))}
+.flagship-copy{position:relative;z-index:2}
+.flagship-kicker{font:500 10px "DM Mono",monospace;letter-spacing:.2em;color:#8997aa;margin:0 0 12px}
+.flagship-copy h2{font-size:clamp(42px,5.5vw,70px);max-width:650px}
+.flagship-copy h2 span{display:block;background:linear-gradient(95deg,#a3fff0,#9bb9ff 60%,#c4b8ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.flagship-lead{max-width:540px;color:#aab3c1;font-size:17px;line-height:1.8;margin:24px 0}
+.flagship-points{display:grid;gap:9px;margin:25px 0 30px;color:#8e9bac;font:10px "DM Mono",monospace;letter-spacing:.08em}
+.flagship-visual{position:relative;min-height:340px;display:grid;place-items:center;isolation:isolate}
+.flagship-ring{position:absolute;width:290px;height:290px;border:1px solid rgba(139,232,224,.28);border-radius:50%;transform:rotateX(68deg) rotateZ(-24deg);box-shadow:0 0 45px rgba(139,232,224,.06),inset 0 0 35px rgba(139,232,224,.04)}
+.ring-b{width:235px;height:235px;border-color:rgba(166,155,255,.34);transform:rotateX(68deg) rotateZ(55deg)}
+.flagship-core{width:138px;height:138px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(139,232,224,.55);background:radial-gradient(circle at 35% 25%,rgba(139,232,224,.28),rgba(48,64,100,.42) 55%,rgba(8,12,20,.95));box-shadow:0 0 70px rgba(139,232,224,.16)}
+.flagship-core span{font:700 43px Manrope;letter-spacing:-.08em;color:#d6fff8}
+.flagship-core small{font:9px "DM Mono",monospace;letter-spacing:.12em;color:#a7b8c9}
+.flagship-node{position:absolute;padding:8px 12px;border:1px solid rgba(139,232,224,.3);border-radius:4px;background:rgba(9,14,23,.9);color:#bfeee8;font:10px "DM Mono",monospace;letter-spacing:.1em;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.node-one{top:12%;left:14%}.node-two{right:5%;top:44%}.node-three{bottom:10%;left:20%}
+.footer-product{font-size:12px!important;color:#9ba8b8!important}.footer-product a{color:var(--cyan);text-decoration:none}
+@media(max-width:900px){.flagship-panel{grid-template-columns:1fr}.flagship-visual{min-height:290px}.flagship-ring{width:250px;height:250px}.ring-b{width:205px;height:205px}}
+@media(max-width:640px){.flagship-section{padding:58px 0!important}.flagship-panel{padding:30px 22px;gap:10px}.flagship-lead{font-size:15px}.flagship-visual{min-height:255px}.flagship-ring{width:220px;height:220px}.ring-b{width:180px;height:180px}.flagship-core{width:116px;height:116px}.node-one{left:0}.node-two{right:0}.node-three{left:4%}.nav-featured{display:none}}
+@media(prefers-reduced-motion:reduce){.flagship-ring{transform:none}}
