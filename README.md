@@ -1,6 +1,15 @@
 # Agentic Data Labs
 
-Agentic Data Labs is a Next.js website for AI agents, data engineering, analytics, products, and courses.
+The company website for Agentic Data Labs, an AI technology company developing specialist agents, intelligent automation, computer vision and data-driven products.
+
+**Flagship product:** [FreeEmployee](https://agenticdatalabs.in/products/freeemployee/) — a specialist AI workforce concept for individuals, where customers can assign focused digital tasks to AI employees and review the resulting deliverables.
+
+## Technology
+
+- Next.js 15 and React 19
+- OpenNext adapter for Cloudflare Workers
+- Framer Motion
+- Custom CSS design system
 
 ## Local development
 
@@ -15,7 +24,7 @@ Open http://localhost:3000.
 
 ## Production build
 
-This repository uses **OpenNext for Cloudflare Workers**. Next.js is built first, then OpenNext adapts the output for the Cloudflare Workers runtime.
+This repository uses **OpenNext for Cloudflare Workers**.
 
 ```bash
 npm install
@@ -26,7 +35,7 @@ The generated Worker entry point is `.open-next/worker.js`; static assets are wr
 
 ## Deploy to Cloudflare Workers
 
-Connect this GitHub repository to your Cloudflare Workers Builds project and use:
+Connect this GitHub repository to your existing Cloudflare Workers Builds project. Keep the production branch set to `main`.
 
 | Setting | Value |
 | --- | --- |
@@ -36,7 +45,7 @@ Connect this GitHub repository to your Cloudflare Workers Builds project and use
 | Root directory | `/` |
 | Node.js version | `20` |
 
-The Worker name and runtime settings are defined in `wrangler.jsonc`. The configured name is `agentic-data-labs-site`; it must match the intended Worker name in your Cloudflare account. If your existing Worker has a different name, update the `name` field in `wrangler.jsonc` to match it.
+The Worker name and runtime settings are defined in `wrangler.jsonc`. Do not change the Worker name, domain bindings, environment variables or Cloudflare project settings as part of a website-content update without first verifying the existing production configuration.
 
 You can also deploy locally with:
 
@@ -46,13 +55,15 @@ npm run deploy
 
 ## Website content
 
-Edit `lib/data.js` to update the contact form endpoint, email, social links, team, solutions, products, courses, and technology list.
+- `lib/data.js`: capabilities, products and technology list.
+- `app/page.js`: homepage and flagship product presentation.
+- `app/[section]/[slug]/page.js`: generated capability and product detail pages.
+- `app/layout.js`: shared navigation, metadata and footer.
+- `app/globals.css`: global design system and responsive styles.
 
-Before launch, replace the example Formspree form ID, placeholder social links, team profiles, and other sample contact details with your real values.
+## Safety and release workflow
 
-## Notes
-
-- `next.config.mjs` is configured for the OpenNext Cloudflare adapter and no longer uses `output: "export"`.
-- `open-next.config.ts` configures the Cloudflare adapter.
-- `wrangler.jsonc` defines the Worker entry point, static assets binding, compatibility flag, and observability.
-- Keep secrets out of source control. Use Cloudflare secrets or environment variables for private configuration.
+- Make website changes on a feature branch and review them in a pull request before merging.
+- Keep `main` as the production branch.
+- Do not commit secrets or private customer information.
+- Verify the Cloudflare Worker build and preview before merging changes into production.
