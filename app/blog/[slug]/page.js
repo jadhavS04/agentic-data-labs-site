@@ -9,5 +9,5 @@ export default async function Post({params}){
   const [s,t,d,,body]=await get(params);
   return (<section><div className="wrap"><div className="crumb"><Link href="/blog/">Blog</Link> / {d}</div>
   <h2>{t}</h2><div className="prose">{body.map((p,i)=><p key={i}>{p}</p>)}</div>
-  <p style={{marginTop:32}}><Link className="btn alt" href="/contact/">Talk to us about your project</Link></p></div></section>);
+  <p style={{marginTop:32}}><Link className="btn btn-ghost" href="/contact/">Talk to us about your project</Link></p></div></section>);
 }
