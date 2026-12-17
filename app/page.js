@@ -2,7 +2,7 @@ import Link from "next/link";
 import AgentNetwork from "../components/AgentNetwork";
 import Playground from "../components/Playground";
 import {Reveal,Spot,Words} from "../components/ui";
-import {SOL,PROD,TECH,slug} from "../lib/data";
+import {SOL,PROD,PRODUCT_URLS,TECH,slug} from "../lib/data";
 
 const Cards=({base,items})=>(
   <div className="service-grid">{items.map(([name,summary],i)=>(
@@ -64,7 +64,7 @@ export default function Home(){
     </div></section>
 
     <section className="products"><div className="wrap">
-      <Reveal><div className="section-heading"><div><p className="eyebrow">05 — Product ecosystem</p><h2>Purpose-built tools. <em>Practical impact.</em></h2></div><p>Explore products developed by Agentic Data Labs, starting with our AI workforce platform.</p></div></Reveal>
+      <Reveal><div className="section-heading"><div><p className="eyebrow">05 — Product ecosystem</p><h2>Purpose-built tools. <em>Practical impact.</em></h2></div><p>Explore products developed by Agentic Data Labs, including <a className="text-link" href={PRODUCT_URLS.Apliora} target="_blank" rel="noopener noreferrer">Apliora (apliora.agenticdatalabs.in) <span>↗</span></a>.</p></div></Reveal>
       <Cards base="products" items={PROD}/>
     </div></section>
 
