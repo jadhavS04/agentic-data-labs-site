@@ -24,7 +24,7 @@ export default function Home(){
         <p className="eyebrow"><span className="status-dot"/> Applied AI · Intelligent systems · Data</p>
         <h1>Building intelligent systems. <span className="gradient-word"><Words list={["Creating useful AI products","Engineering real-world impact","Turning ideas into intelligent tools"]}/></span></h1>
         <p className="hero-copy">Agentic Data Labs is an AI technology company developing specialist agents, computer vision systems and data-driven products that solve practical problems.</p>
-        <div className="hero-actions"><Link className="btn" href="/products/freeemployee/">Explore FreeEmployee <span>↗</span></Link><Link className="btn btn-ghost" href="/solutions/">Explore capabilities</Link></div>
+        <div className="hero-actions"><Link className="btn" href="/products/freeemployee/">Explore FreeEmployee <span>↗</span></Link><a className="btn btn-ghost" href={PRODUCT_URLS["Apliora AI"]} target="_blank" rel="noopener noreferrer">Try Apliora AI <span>↗</span></a><Link className="btn btn-ghost" href="/solutions/">Explore capabilities</Link></div>
         <div className="hero-proof"><span>01 / Research to product</span><span>02 / Built for practical use</span></div>
       </div>
       <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="scroll-line"/></div>
@@ -64,7 +64,7 @@ export default function Home(){
     </div></section>
 
     <section className="products"><div className="wrap">
-      <Reveal><div className="section-heading"><div><p className="eyebrow">05 — Product ecosystem</p><h2>Purpose-built tools. <em>Practical impact.</em></h2></div><p>Explore products developed by Agentic Data Labs, including <a className="text-link" href={PRODUCT_URLS.Apliora} target="_blank" rel="noopener noreferrer">Apliora (apliora.agenticdatalabs.in) <span>↗</span></a>.</p></div></Reveal>
+      <Reveal><div className="section-heading"><div><p className="eyebrow">05 — Product ecosystem</p><h2>Purpose-built tools. <em>Practical impact.</em></h2></div><p>Explore products developed by Agentic Data Labs, including <a className="text-link" href={PRODUCT_URLS["Apliora AI"]} target="_blank" rel="noopener noreferrer">Apliora AI (apliora.agenticdatalabs.in) <span>↗</span></a>.</p></div></Reveal>
       <Cards base="products" items={PROD}/>
     </div></section>
 
