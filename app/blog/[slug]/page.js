@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {BLOG} from "../../../lib/content";
-export const dynamicParams=false;
 export const generateStaticParams=()=>BLOG.map(b=>({slug:b[0]}));
 const get=async p=>{const {slug}=await p;const b=BLOG.find(x=>x[0]===slug);if(!b)notFound();return b;};
 export async function generateMetadata({params}){const b=await get(params);return {title:b[1],description:b[3],alternates:{canonical:`/blog/${b[0]}/`}}}

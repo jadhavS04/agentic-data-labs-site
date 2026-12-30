@@ -2,7 +2,6 @@ import Link from "next/link";
 import {notFound} from "next/navigation";
 import Form from "../../../components/Form";
 import {PRODUCT_URLS,SECTIONS,slug as sl} from "../../../lib/data";
-export const dynamicParams=false;
 export const generateStaticParams=()=>Object.entries(SECTIONS).flatMap(([section,c])=>c.items.map(i=>({section,slug:sl(i[0])})));
 const find=async params=>{const {section,slug}=await params;const c=SECTIONS[section];const it=c?.items.find(i=>sl(i[0])===slug);if(!it)notFound();return {section,c,it};};
 export async function generateMetadata({params}){const {section,it}=await find(params);return {title:it[0],description:it[1],alternates:{canonical:`/${section}/${sl(it[0])}/`}}}

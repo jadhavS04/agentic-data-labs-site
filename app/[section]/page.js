@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {PRODUCT_URLS,SECTIONS,slug} from "../../lib/data";
-export const dynamicParams=false;
 export const generateStaticParams=()=>Object.keys(SECTIONS).map(section=>({section}));
 export async function generateMetadata({params}){const {section}=await params;return {title:SECTIONS[section]?.title,alternates:{canonical:`/${section}/`}}}
 export default async function Page({params}){
