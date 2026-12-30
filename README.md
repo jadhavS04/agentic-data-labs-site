@@ -2,7 +2,7 @@
 
 The company website for Agentic Data Labs, an AI technology company developing specialist agents, intelligent automation, computer vision and data-driven products.
 
-**Flagship product:** [FreeEmployee](https://agenticdatalabs.in/products/freeemployee/) — a specialist AI workforce concept for individuals, where customers can assign focused digital tasks to AI employees and review the resulting deliverables.
+**Flagship product:** [Apliora AI](https://apliora.agenticdatalabs.in/) — an AI career application workspace for job screenshot extraction, PDF resume matching, and human-approved Gmail outreach.
 
 ## Technology
 

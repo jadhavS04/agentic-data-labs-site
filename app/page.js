@@ -24,7 +24,7 @@ export default function Home(){
         <p className="eyebrow"><span className="status-dot"/> Applied AI · Intelligent systems · Data</p>
         <h1>Building intelligent systems. <span className="gradient-word"><Words list={["Creating useful AI products","Engineering real-world impact","Turning ideas into intelligent tools"]}/></span></h1>
         <p className="hero-copy">Agentic Data Labs is an AI technology company developing specialist agents, computer vision systems and data-driven products that solve practical problems.</p>
-        <div className="hero-actions"><Link className="btn" href="/products/freeemployee/">Explore FreeEmployee <span>↗</span></Link><a className="btn btn-ghost" href={PRODUCT_URLS["Apliora AI"]} target="_blank" rel="noopener noreferrer">Try Apliora AI <span>↗</span></a><Link className="btn btn-ghost" href="/solutions/">Explore capabilities</Link></div>
+        <div className="hero-actions"><a className="btn" href={PRODUCT_URLS["Apliora AI"]} target="_blank" rel="noopener noreferrer">Explore Apliora AI <span>↗</span></a><Link className="btn btn-ghost" href="/solutions/">Explore capabilities</Link></div>
         <div className="hero-proof"><span>01 / Research to product</span><span>02 / Built for practical use</span></div>
       </div>
       <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="scroll-line"/></div>
@@ -46,15 +46,15 @@ export default function Home(){
       <div className="flagship-copy">
         <p className="eyebrow"><span className="status-dot"/> 03 — Flagship product</p>
         <p className="flagship-kicker">INTRODUCING</p>
-        <h2>Meet <span>FreeEmployee.</span></h2>
-        <p className="flagship-lead">Your specialist AI workforce. Assign meaningful digital work to focused AI employees and receive clear, reviewable deliverables.</p>
-        <div className="flagship-points"><span>01 / Specialist AI employees</span><span>02 / Task-focused workflows</span><span>03 / Built for individuals in India</span></div>
-        <Link className="btn" href="/products/freeemployee/">Discover FreeEmployee <span>↗</span></Link>
+        <h2>Meet <span>Apliora AI.</span></h2>
+        <p className="flagship-lead">Your AI career application workspace. Upload job screenshots, match your PDF resume with skill-gap scoring, and send human-approved Gmail outreach.</p>
+        <div className="flagship-points"><span>01 / Vision job extraction</span><span>02 / PDF resume fit &amp; gaps</span><span>03 / Human-approved Gmail send</span></div>
+        <a className="btn" href={PRODUCT_URLS["Apliora AI"]} target="_blank" rel="noopener noreferrer">Launch Apliora AI <span>↗</span></a>
       </div>
       <div className="flagship-visual" aria-hidden="true">
         <div className="flagship-ring ring-a"/><div className="flagship-ring ring-b"/>
-        <div className="flagship-core"><span>FE</span><small>AI WORKFORCE</small></div>
-        <div className="flagship-node node-one">DATA</div><div className="flagship-node node-two">VOICE</div><div className="flagship-node node-three">EMAIL</div>
+        <div className="flagship-core"><span>AA</span><small>APLIORA AI</small></div>
+        <div className="flagship-node node-one">VISION</div><div className="flagship-node node-two">RESUME</div><div className="flagship-node node-three">GMAIL</div>
       </div>
     </div></section>
 
