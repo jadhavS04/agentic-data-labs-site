@@ -1,12 +1,60 @@
 import Link from "next/link";
-export const metadata={title:"About",description:"Agentic Data Labs researches and develops applied AI products and intelligent systems.",alternates:{canonical:"/about/"}};
-export default function About(){return (
-<section><div className="wrap"><p className="eyebrow">The company</p><h2>About Agentic Data Labs</h2>
-<p className="lead">We are an AI technology company exploring and building practical intelligent systems, specialist agents and data-driven products.</p>
-<div className="cols">
-<div><h3>What we build</h3><p className="lead">Agentic AI, multi-agent workflows, voice AI, NLP, computer vision, data engineering and analytics — as focused products and custom solutions.</p></div>
-<div><h3>How we work</h3><p className="lead">We start with a real task, build a focused solution and improve it through testing. Sensitive actions should retain clear human approval and oversight.</p></div>
-<div><h3>Our product approach</h3><p className="lead">We develop specialist tools that make complex technology easier to use — led by Apliora AI, our intelligent career application workspace.</p></div>
-</div>
-<p style={{marginTop:36}}><a className="btn" href="https://apliora.agenticdatalabs.in" target="_blank" rel="noopener noreferrer">Launch Apliora AI &rarr;</a> <Link className="btn btn-ghost" href="/contact/">Talk to us</Link></p>
-</div></section>);}
+import { BUILDER, GITHUB_PROFILE, LAB_LABEL, PRODUCT_REPOS } from "../../lib/data";
+
+export const metadata = {
+  title: "About",
+  description: `${LAB_LABEL} by ${BUILDER} — live applied AI systems, FastAPI backends, and open source projects.`,
+  alternates: { canonical: "/about/" },
+};
+
+export default function About() {
+  return (
+    <section>
+      <div className="wrap">
+        <p className="eyebrow">{LAB_LABEL}</p>
+        <h2>About {BUILDER} &amp; Agentic Data Labs</h2>
+        <p className="lead">
+          Agentic Data Labs is my independent applied AI engineering lab and portfolio sandbox — built to design, test,
+          and deploy real AI applications from scratch rather than slide decks.
+        </p>
+        <div className="cols">
+          <div>
+            <h3>What I build</h3>
+            <p className="lead">
+              End-to-end systems spanning FastAPI, PostgreSQL, Gemini Vision extraction, PDF NLP matching, Gmail OAuth
+              workflows, and Next.js/React interfaces.
+            </p>
+          </div>
+          <div>
+            <h3>Engineering approach</h3>
+            <p className="lead">
+              Focus on concrete failure modes: atomic credit protection, transaction locks, private per-user object
+              storage, explicit human approval gates, and automated pytest regression suites.
+            </p>
+          </div>
+          <div>
+            <h3>Flagship live system</h3>
+            <p className="lead">
+              Apliora AI (apliora.agenticdatalabs.in) is running live on Neon PostgreSQL, Supabase private storage,
+              Cloudflare Pages, and Render with Razorpay webhook reconciliation.
+            </p>
+          </div>
+        </div>
+        <div className="hero-actions" style={{ marginTop: 36 }}>
+          <a className="btn" href="https://apliora.agenticdatalabs.in" target="_blank" rel="noopener noreferrer">
+            Launch Apliora AI &rarr;
+          </a>
+          <a className="btn btn-ghost" href={PRODUCT_REPOS["Apliora AI"]} target="_blank" rel="noopener noreferrer">
+            View Apliora GitHub &rarr;
+          </a>
+          <a className="btn btn-ghost" href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer">
+            GitHub Profile &rarr;
+          </a>
+          <Link className="btn btn-ghost" href="/contact/">
+            Direct Contact
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

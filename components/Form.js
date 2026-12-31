@@ -16,7 +16,7 @@ export default function Form({ topic = "contact", button = "Send message", simpl
       </label>
       {!simple && (
         <label>
-          What do you want to automate?
+          Message (role, technical feedback, or collaboration)
           <textarea name="message" required maxLength={2000} />
         </label>
       )}
